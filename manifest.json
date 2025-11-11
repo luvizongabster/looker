@@ -1,0 +1,83 @@
+{
+    "name": "Radar (Chart.js) – Séries por Quebra",
+    "organization": "Seu Nome/Empresa",
+    "description": "Radar chart com 8 eixos fixos e múltiplas séries via dimensão de quebra.",
+    "logoUrl": "https://www.gstatic.com/analytics-suite/header/suite/v2/ic_data_studio.svg",
+    "componentUrl": "index.js",
+    "supportsExport": true,
+    "privacyPolicyUrl": "https://policies.google.com/privacy",
+    "termsOfServiceUrl": "https://policies.google.com/terms",
+    "resources": {
+      "js": [
+        "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+      ],
+      "css": []
+    },
+    "data": {
+      "tables": [
+        {
+          "id": "main",
+          "label": "Dados do Radar",
+          "dsccConnector": false,
+          "columns": [
+            {
+              "id": "eixo",
+              "label": "Eixo (categoria)",
+              "type": "DIMENSION",
+              "concept": "DIMENSION"
+            },
+            {
+              "id": "serie",
+              "label": "Série (opcional)",
+              "type": "DIMENSION",
+              "concept": "DIMENSION",
+              "optional": true
+            },
+            {
+              "id": "valor",
+              "label": "Valor",
+              "type": "METRIC",
+              "concept": "METRIC"
+            }
+          ]
+        }
+      ]
+    },
+    "style": {
+      "elementColorTheme": {
+        "label": "Cores das séries",
+        "elements": [
+          { "type": "COLOR", "id": "c1", "label": "Série 1" },
+          { "type": "COLOR", "id": "c2", "label": "Série 2" },
+          { "type": "COLOR", "id": "c3", "label": "Série 3" },
+          { "type": "COLOR", "id": "c4", "label": "Série 4" },
+          { "type": "COLOR", "id": "c5", "label": "Série 5" },
+          { "type": "COLOR", "id": "c6", "label": "Série 6" },
+          { "type": "COLOR", "id": "c7", "label": "Série 7" },
+          { "type": "COLOR", "id": "c8", "label": "Série 8" }
+        ],
+        "default": {
+          "c1": "#3366CC", "c2": "#DC3912", "c3": "#FF9900", "c4": "#109618",
+          "c5": "#990099", "c6": "#0099C6", "c7": "#DD4477", "c8": "#66AA00"
+        }
+      },
+      "scaleGroup": {
+        "label": "Escala",
+        "elements": [
+          { "type": "NUMBER", "id": "min", "label": "Mínimo", "defaultValue": 0 },
+          { "type": "NUMBER", "id": "max", "label": "Máximo", "defaultValue": 100 },
+          { "type": "CHECKBOX", "id": "normalize01", "label": "Normalizar 0–1", "defaultValue": false }
+        ]
+      },
+      "radarOpts": {
+        "label": "Aparência",
+        "elements": [
+          { "type": "CHECKBOX", "id": "showPoints", "label": "Mostrar pontos", "defaultValue": true },
+          { "type": "NUMBER", "id": "fillOpacity", "label": "Opacidade do preenchimento (0–1)", "defaultValue": 0.2 },
+          { "type": "NUMBER", "id": "lineWidth", "label": "Espessura da linha", "defaultValue": 2 },
+          { "type": "CHECKBOX", "id": "showLegend", "label": "Exibir legenda", "defaultValue": true }
+        ]
+      }
+    },
+    "dateRange": "AUTO"
+  }
